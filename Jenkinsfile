@@ -45,7 +45,7 @@ pipeline {
         stage("Api teste"){
             steps{
                 dir('BaclEndt test'){
-                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test/tree/devops'
+                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test.git'
                     bat 'mvn test'
                 }
             }
@@ -60,7 +60,7 @@ pipeline {
         stage("FrontEnd Testes"){
             steps{
                 dir('FrontEnd teste'){
-                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-functional-tests/tree/devops'
+                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-functional-tests.git'
                     bat 'mvn test'
                 }
             }
