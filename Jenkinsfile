@@ -42,6 +42,12 @@ pipeline {
                deploy adapters: [tomcat8(alternativeDeploymentContext: '', credentialsId: 'Tomcatlogin', path: '', url: 'http://localhost:8001/')], contextPath: 'tasks-backend', war: 'target/tasks-backend.war'
             }
         }
+        stage("Api teste"){
+            steps{
+                git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test/tree/devops'
+                bat 'mvn test'
+            }
+        }
 
     }
 }
