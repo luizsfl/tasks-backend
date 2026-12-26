@@ -32,10 +32,17 @@ pipeline {
         stage("Quality gate"){
             steps{
                 sleep(40)
-                timeout(time:1, unit 'MINUTES'){
+                timeout(time:1, unit: 'MINUTES'){
                     waitForQualityGate abortPipeline: true
                 }
             }
+        }
+        stage("Deploy BackEnd"){
+            steps{
+               deploy adapters: [tomcat8(alternativeDeploymentContext: '', credentialsId: 'Tomcatlogin', path: '', url: 'http://localhost:8001/')], contextPath: 'tasks-backend', war: 'target/tasks-backend.war'
+            }
+        }
+
         }
     }
 }
