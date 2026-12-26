@@ -44,8 +44,25 @@ pipeline {
         }
         stage("Api teste"){
             steps{
-                git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test/tree/devops'
-                bat 'mvn test'
+                dir('BaclEndt test'){
+                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test/tree/devops'
+                    bat 'mvn test'
+                }
+            }
+        }
+        
+        stage("Deploy FrontEnd"){
+            steps{
+               deploy adapters: [tomcat8(alternativeDeploymentContext: '', credentialsId: 'Tomcatlogin', path: '', url: 'http://localhost:8001/')], contextPath: 'tasks', war: 'target\\tasks.war'
+            }
+        }
+
+        stage("FrontEnd Testes"){
+            steps{
+                dir('FrontEnd teste'){
+                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-functional-tests/tree/devops'
+                    bat 'mvn test'
+                }
             }
         }
 
