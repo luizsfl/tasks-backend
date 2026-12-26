@@ -44,7 +44,7 @@ pipeline {
         }
         stage("Api teste"){
             steps{
-                dir('BaclEndt test'){
+                dir('BackEndt test'){
                     git branch: 'devops', url: 'https://github.com/luizsfl/tasks-api-test.git'
                     bat 'mvn test'
                 }
@@ -53,7 +53,11 @@ pipeline {
         
         stage("Deploy FrontEnd"){
             steps{
-               deploy adapters: [tomcat8(alternativeDeploymentContext: '', credentialsId: 'Tomcatlogin', path: '', url: 'http://localhost:8001/')], contextPath: 'tasks', war: 'target\\tasks.war'
+                dir('FrontEnd'){
+                    git branch: 'devops', url: 'https://github.com/luizsfl/tasks-frontend.git'
+                    bat 'mvn clean package'
+                    deploy adapters: [tomcat8(alternativeDeploymentContext: '', credentialsId: 'Tomcatlogin', path: '', url: 'http://localhost:8001/')], contextPath: 'tasks', war: 'target\\tasks.war'
+                }   
             }
         }
 
